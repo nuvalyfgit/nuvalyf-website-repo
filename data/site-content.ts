@@ -1,16 +1,53 @@
-export const navigation = [
-  { label: "Platform", href: "#platform" },
-  { label: "Features", href: "#features" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Security", href: "#security" },
-  { label: "About", href: "#about" },
-  { label: "Team", href: "#team" },
+export type NavLink = { label: string; href: string; description?: string };
+export type NavItem = NavLink | { label: string; items: NavLink[] };
+
+/** Grouped primary navigation. Every page in the brief is reachable from here. */
+export const navigation: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Products",
+    items: [
+      { label: "Products & Features", href: "/products", description: "All 14 CMS modules" },
+      { label: "DocConnect", href: "/docconnect", description: "Online booking with a live queue" },
+      { label: "For patients", href: "/find-a-doctor", description: "Find a doctor and book" },
+    ],
+  },
+  {
+    label: "Solutions",
+    items: [
+      { label: "All solutions", href: "/solutions", description: "By role and specialty" },
+      { label: "For Doctors", href: "/for-doctors", description: "Faster, calmer consultations" },
+      { label: "For Hospitals & Clinics", href: "/for-hospitals", description: "Run every department" },
+    ],
+  },
+  {
+    label: "Company",
+    items: [
+      { label: "About Us", href: "/about", description: "Our story, mission and values" },
+      { label: "Careers", href: "/careers", description: "Join us" },
+    ],
+  },
+  { label: "Blogs", href: "/blogs" },
+  { label: "Contact", href: "/contact" },
 ];
+
+/** Flat list of every page link, for the footer and sitemap. */
+export const allNavLinks: NavLink[] = navigation.flatMap((i) => ("items" in i ? i.items : [i]));
+
+/** DocConnect patient-booking product. */
+export const docconnect = {
+  /** Early-access page. Replaces the old demo-app link until launch. */
+  earlyAccessUrl: "/docconnect#early-access",
+};
+
+/** Sign-in for existing EMR customers. */
+export const emrSignInUrl = "https://emr.nuvalyf.com";
 
 /** Single source for contact details used in the contact panel and footer. */
 export const contact = {
   email: "business@nuvalyf.com",
   phone: { display: "+91 93845 30408", tel: "+919384530408" },
+  phoneUae: { display: "+971 54 431 1859", tel: "+971544311859" },
   whatsapp: { display: "+91 93845 30408", href: "https://wa.me/919384530408" },
 };
 
@@ -28,7 +65,7 @@ export const features = [
   { icon: "users", title: "Patient Management", description: "Registration, duplicate checks, medical history and one clear patient record." },
   { icon: "calendar", title: "Appointments", description: "Manage bookings, walk-ins, follow-ups and appointment status from one view." },
   { icon: "queue", title: "Live Queue", description: "Keep reception and doctors aligned with a clear, reorderable patient queue." },
-  { icon: "clinical", title: "Clinical EMR", description: "Capture vitals, diagnoses, notes, allergies and structured consultation history." },
+  { icon: "clinical", title: "Clinical records (EMR)", description: "Capture vitals, diagnoses, notes, allergies and structured consultation history." },
   { icon: "prescription", title: "Digital Prescriptions", description: "Create professional prescriptions with dosage guidance, preview and PDF export." },
   { icon: "documents", title: "Documents & Reports", description: "Store patient reports, scans, attachments and prescriptions with controlled access." },
   { icon: "billing", title: "Clinic Billing", description: "Create invoices, record payments and connect collections to patient visits." },
@@ -69,7 +106,7 @@ export const platformTabs = [
   },
   {
     value: "clinical",
-    label: "Clinical EMR",
+    label: "Clinical records (EMR)",
     eyebrow: "Designed around the doctor",
     title: "Clinical context, ready when it matters.",
     description: "Bring allergies, vitals, notes, diagnoses, templates and prior visits into a fast consultation workflow.",
